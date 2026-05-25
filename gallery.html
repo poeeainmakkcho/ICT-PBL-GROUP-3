@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | SmartLeafBloom</title>
+<link rel="icon" type="PBL SSC/png" href="favicon.png">
+<style>
+  *{
+   margin:0;
+   padding:0;
+   box-sizing:border-box;
+   font-family:Arial, sans-serif;
+   scroll-behavior:smooth;
+   }
+  body{
+   background:linear-gradient(to bottom,#eef8ef,#f8fbf8);
+   color:#222;
+   line-height: 1.8;
+   }
+  nav{
+   width:100%;
+   background:white;
+   display:flex;
+   justify-content:space-between;
+   align-items:center;
+   padding:20px 70px;
+   position:fixed;
+   top:0;
+   z-index:1000;
+   box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  }
+  .logo{
+   display: flex;
+   align-items: center;
+   gap: 15px;
+  }
+  .logo img{
+    height: 70px;
+    width: 100px;
+  }
+ .logo h1{
+  color:#2e7d32;
+  font-size:32px;
+  }
+ .logo span{
+  color:#1b5e20;
+  }
+ .nav-links{
+  display:flex;
+  align-items:center;
+  gap:35px;
+  }
+  .nav-links a{
+   text-decoration:none;
+   color:#333;
+   font-weight:bold;
+   transition:0.3s;
+  }
+  .nav-links a:hover{
+   color:#2e7d32;
+  }
+  .dropdown{
+   position:relative;
+  }
+  .dropdown-btn{
+   color:#333;
+   font-weight:bold;
+   cursor:pointer;
+   transition:0.3s;
+  }
+ .dropdown-btn:hover{
+   color:#2e7d32;
+  }
+ .dropdown-content{
+   position:absolute;
+   top:35px;
+   left:0;
+   background:white;
+   min-width:220px;
+   border-radius:12px;
+   overflow:hidden;
+   box-shadow:0 5px 15px rgba(0,0,0,0.1);
+   opacity:0;
+   visibility:hidden;
+   transform:translateY(10px);
+   transition:0.3s;
+   }
+  .dropdown:hover .dropdown-content{
+   opacity:1;
+   visibility:visible;
+   transform:translateY(0);
+  }
+ .dropdown-content a{
+   display:block;
+   padding:15px 20px;
+   border-bottom:1px solid #eee;
+  }
+ .dropdown-content a:hover{
+   background:#f4f7f2;
+   color:#2e7d32;
+  } 
+.hero{
+  height:60vh;
+  background:
+  linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+  url('https://i.pinimg.com/1200x/59/78/a8/5978a860c9350c820b7bd5b278de4b3f.jpg');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+ }
+ .hero-content{
+  max-width: 900px;
+ }
+ .hero-content h1{
+  font-size:70px;
+  margin-bottom:20px;
+ }
+ .hero-content p{
+  font-size:24px;
+  margin-bottom: 20px;
+ }
+ .gallery-section{
+  padding:100px 10%;
+ }
+ .section-title{
+  text-align:center;
+  margin-bottom:70px;
+ }
+ .section-title h2{
+  color:#2e7d32;
+  font-size:55px;
+ }
+ .gallery-grid{
+   display:grid;
+   grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+   gap:35px;
+ }
+ .gallery-card{
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.4s;
+ }
+ .gallery-card:hover{
+  transform:translateY(-10px);
+ }
+ .gallery-card img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  }
+footer{
+  background:#1a1a1a;
+  color:white;
+  padding:70px 10% 30px;
+ } 
+.footer-container{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+ }
+.footer-box{
+  width:300px;
+ }
+.footer-box h3{
+  color:#81c784;
+  margin-bottom:20px;
+  font-size:28px;
+ }
+.footer-box p,
+.footer-box a{
+  color:#ccc;
+  text-decoration:none;
+  display:block;
+  margin-bottom:12px;
+  line-height:1.8;
+ }
+.footer-box a:hover{
+  color:#81c784;
+ }
+.copyright{
+  text-align:center;
+  margin-top:50px;
+  padding-top:20px;
+  border-top:1px solid #444;
+  color:#999;
+}
+ @media(max-width:900px){
+   nav{
+    padding:20px;
+    flex-direction:column;
+    gap:15px;
+    }
+  .hero-content h1{
+    font-size:45px;
+   }
+  .hero-content p{
+    font-size:18px;
+   }
+  .section-title h2{
+    font-size:40px;
+   }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <img src="favicon.png" alt="SmartLeafBloom Logo">
+    <h1>Smart<span>Leaf</span>Bloom</h1>
+  </div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <div class="dropdown">
+      <div class="dropdown-btn">
+        About ▼
+      </div>
+      <div class="dropdown-content">
+        <a href="about.html">About Us</a>
+        <a href="faqs.html">FAQs</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <div class="dropdown-btn">
+        Innovations ▼
+      </div>
+      <div class="dropdown-content">
+        <a href="innovation.html#smartfarming">Smart Farming</a>
+        <a href="innovation.html#hydroponics">Hydroponics</a>
+        <a href="innovation.html#verticalfarming">Vertical Farming</a>
+        <a href="innovation.html#technology">Green Technology</a>
+        <a href="innovation.html#irrigation">Smart Irrigation</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <div class="dropdown-btn">
+        Benefits ▼
+      </div>
+      <div class="dropdown-content">
+        <a href="benefit.html#environment">Cleaner Environment</a>
+        <a href="benefit.html#food">Fresh Food Supply</a>
+        <a href="benefit.html#cities">Greener Cities</a>
+        <a href="benefit.html#life">Better Quality of Life</a>
+      </div>
+    </div>
+    <a href="gallery.html">Gallery</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <h1>Smart Farming Gallery</h1>
+  </div>
+</section>
+<section class="gallery-section">
+  <div class="section-title">
+    <h2>Gallery Collection</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="gallery4.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery5.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery6.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery7.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery8.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery9.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery10.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery11.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery12.jpg">
+    </div>
+   <div class="gallery-card">
+      <img src="gallery13.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="https://i.pinimg.com/736x/14/a3/53/14a353fe3bbd1c90c84c65cd8dc30775.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="https://i.pinimg.com/736x/1f/c9/4a/1fc94ab82909809448120212f05a183f.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery14.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery15.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="gallery16.jpg">
+    </div>
+    <div class="gallery-card">
+      <img src="https://i.pinimg.com/1200x/18/6f/04/186f0427e74c730584e3dfce7b7d175e.jpg">
+  </div>
+</section>
+<footer>
+  <div class="footer-container">
+    <div class="footer-box">
+      <h3>SmartLeafBloom</h3>
+      <p>
+        SmartLeafBloom explores innovative agricultural systems and sustainable
+        technologies for greener smart cities.
+      </p>
+    </div>
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="innovation.html">Innovations</a>
+      <a href="benefit.html">Benefits</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+    <div class="footer-box">
+      <h3>Resources</h3>
+      <a href="https://unsplash.com/" target="_blank">
+        Unsplash Images
+      </a>
+      <a href="https://www.ibm.com/topics/smart-farming" target="_blank">
+        IBM Smart Farming
+      </a>
+      <a href="https://en.wikipedia.org/wiki/Vertical_farming" target="_blank">
+        Vertical Farming
+      </a>
+      <a href="https://solarimpulse.com/topics/sustainable-agriculture" target="_blank">
+    Sustainable Agriculture
+      </a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: smartleafbloom@gmail.com</p>
+      <p>Phone: +95 987654321</p>
+      <p>Location: Yangon, Myanmar</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 SmartLeafBloom | All Rights Reserved
+  </div>
+</footer>
+</body>
+</html>

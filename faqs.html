@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | SmartLeafBloom</title>
+  <link rel="icon" type="PBL SSC/png" href="favicon.png">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+      scroll-behavior:smooth;
+    }
+    body{
+      background:#f4f7f2;
+      color:#333;
+      line-height:1.8;
+      padding-top:90px;
+    }
+    nav{
+      width:100%;
+      background:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 70px;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo{
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .logo img{
+      height: 70px;
+      width: 100px;
+    }
+    .logo h1{
+      color:#2e7d32;
+      font-size:32px;
+    }
+    .logo span{
+      color:#1b5e20;
+    }
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:35px;
+    }
+    .nav-links a{
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .dropdown-btn{
+      text-decoration:none;
+      color:#333;
+      font-weight:bold;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .nav-links a:hover{
+      color:#2e7d32 ;
+    }
+    .dropdown-btn:hover{
+      color:#2e7d32;
+    }
+    .dropdown{
+      position:relative;
+    }
+    .dropdown-content{
+      position:absolute;
+      top:35px;
+      left:0;
+      background:white;
+      min-width:220px;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      opacity:0;
+      visibility:hidden;
+      transform:translateY(10px);
+      transition:0.3s;
+    }
+    .dropdown:hover .dropdown-content{
+      opacity:1;
+      visibility:visible;
+      transform:translateY(0);
+    }
+    .dropdown-content a{
+      display:block;
+      padding:15px 20px;
+      border-bottom:1px solid #eee;
+    }
+    .dropdown-content a:hover{
+      background:#f4f7f2;
+      color:#2e7d32;
+    }
+    .hero{
+      height:55vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url('https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c21hcnQlMjBmYXJtaW5nfGVufDB8fDB8fHww');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+    .hero h2{
+      font-size:60px;
+    }
+    .section{
+      padding:80px 10%;
+    }
+    .section-title h1{
+      text-align:center;
+      color:#2e7d32;
+      font-size:40px;
+      margin-bottom:50px;
+    }
+    .faq-container{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+    .faq-image{
+      flex:1;
+      min-width:300px;
+    }
+    .faq-image img{
+      width:100%;
+      height:100%;
+      border-radius:20px;
+    }
+    .faq-questions{
+      flex:2;
+      min-width:300px;
+    }
+    .faq-questions details{
+      background:#f0f7f2;
+      margin-bottom:15px;
+      padding:18px 20px;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .faq-questions details:hover{
+      background:#e3f2e7;
+    }
+    .faq-questions summary{
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      font-weight:bold;
+      color:#2e7d32;
+      font-size:17px;
+    }
+    .faq-questions summary::-webkit-details-marker{
+      display:none;
+    }
+    .faq-questions summary::after{
+      content:"➤";
+      transition:0.3s;
+    }
+    .faq-questions details[open] summary::after{
+      transform:rotate(90deg);
+    }
+    .faq-questions p{
+      margin-top:10px;
+      color:#555;
+    }
+    footer{
+      background:#111;
+      color:white;
+      padding:70px 10% 30px;
+      margin-top:80px;
+    }
+    .footer-container{
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:40px;
+    }
+    .footer-box{
+      width:300px;
+    }
+    .footer-box h3{
+      color:#81c784;
+      margin-bottom:20px;
+      font-size:28px;
+    }
+    .footer-box p,
+    .footer-box a{
+      color:#ccc;
+      text-decoration:none;
+      display:block;
+      margin-bottom:12px;
+    }
+    .footer-box a:hover{
+      color:#81c784;
+    }
+    .copyright{
+      text-align:center;
+      margin-top:50px;
+      padding-top:20px;
+      border-top:1px solid #444;
+      color:#999;
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">
+    <img src="favicon.png" alt="SmartLeafBloom Logo">
+    <h1>Smart<span>Leaf</span>Bloom</h1>
+  </div>
+
+  <div class="nav-links">
+
+    <a href="index.html">Home</a>
+
+    <div class="dropdown">
+      <div class="dropdown-btn">About ▼</div>
+      <div class="dropdown-content">
+        <a href="about.html">About Us</a>
+        <a href="faqs.html">FAQs</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <div class="dropdown-btn">Innovations ▼</div>
+      <div class="dropdown-content">
+        <a href="innovation.html">Smart Farming</a>
+        <a href="innovation.html">Hydroponics</a>
+        <a href="innovation.html">Vertical Farming</a>
+        <a href="innovation.html">Green Technology</a>
+        <a href="innovation.html">Smart Irrigation</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <div class="dropdown-btn">Benefits ▼</div>
+      <div class="dropdown-content">
+        <a href="benefit.html">Cleaner Environment</a>
+        <a href="benefit.html">Fresh Food Supply</a>
+        <a href="benefit.html">Greener Cities</a>
+        <a href="benefit.html">Better Quality of Life</a>
+      </div>
+    </div>
+
+    <a href="gallery.html">Gallery</a>
+
+  </div>
+</nav>
+<section class="hero">
+  <h2>Frequently Asked Questions</h2>
+</section>
+<section class="section">
+
+  <div class="section-title">
+    <h1>Common Questions About Smart Farming</h1>
+  </div>
+
+  <div class="faq-container">
+
+    <div class="faq-image">
+      <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b">
+    </div>
+
+    <div class="faq-questions">
+
+      <details>
+  <summary>How can smart farming improve life in modern cities?</summary>
+  <p>
+    Smart farming provides fresh food, cleaner air, greener spaces,
+    and healthier environments for people living in crowded cities.
+  </p>
+</details>
+
+<details>
+  <summary>Why are rooftop gardens becoming popular in smart cities?</summary>
+  <p>
+    Rooftop gardens save space, reduce heat, improve air quality,
+    and help cities grow food locally.
+  </p>
+</details>
+
+<details>
+  <summary>How does smart farming help reduce pollution?</summary>
+  <p>
+    Local food production reduces transportation emissions and
+    encourages eco-friendly farming methods.
+  </p>
+</details>
+
+<details>
+  <summary>What role does technology play in sustainable farming?</summary>
+  <p>
+    Technology such as sensors, automation, AI, and smart irrigation
+    helps farmers save water, energy, and resources.
+  </p>
+</details>
+
+<details>
+  <summary>Why is local food production important for the future?</summary>
+  <p>
+    Producing food locally improves food security and ensures
+    communities have access to fresh and healthy vegetables.
+  </p>
+</details>
+
+<details>
+  <summary>How can vertical farming help crowded cities?</summary>
+  <p>
+    Vertical farming uses stacked layers to grow more food while
+    using less land and space in urban areas.
+  </p>
+</details>
+
+<details>
+  <summary>Can smart farming create greener urban environments?</summary>
+  <p>
+    Yes, smart farming adds more plants and green spaces that
+    improve air quality and make cities more beautiful.
+  </p>
+</details>
+
+<details>
+  <summary>How do smart irrigation systems conserve water?</summary>
+  <p>
+    Smart irrigation systems provide plants with only the water
+    they need, helping reduce water waste.
+  </p>
+</details>
+
+<details>
+  <summary>Why is sustainable farming important for future generations?</summary>
+  <p>
+    Sustainable farming protects natural resources and creates
+    healthier environments for people in the future.
+  </p>
+</details>
+
+<details>
+  <summary>How can smart farming support sustainable smart cities?</summary>
+  <p>
+    It combines innovation, technology, and environmental protection
+    to create cleaner, healthier, and more sustainable communities.
+  </p>
+</details>
+    </div>
+  </div>
+</section>
+<footer>
+
+  <div class="footer-container">
+
+    <div class="footer-box">
+
+      <h3>SmartLeafBloom</h3>
+
+      <p>
+        SmartLeafBloom explores innovative agricultural systems and sustainable
+        technologies for greener smart cities.
+      </p>
+
+    </div>
+
+    <div class="footer-box">
+
+      <h3>Quick Links</h3>
+
+      <a href="index.html">Home</a>
+      <a href="innovation.html">Innovations</a>
+      <a href="benefit.html">Benefits</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+    <div class="footer-box">
+      <h3>References</h3>
+      <a href="https://unsplash.com/" target="_blank">
+        Unsplash Images
+      </a>
+      <a href="https://www.ibm.com/topics/smart-farming" target="_blank">
+        IBM Smart Farming
+      </a>
+      <a href="https://en.wikipedia.org/wiki/Vertical_farming" target="_blank">
+        Vertical Farming
+      </a>
+      <a href="https://solarimpulse.com/topics/sustainable-agriculture" target="_blank">
+    Sustainable Agriculture
+      </a>
+    </div>
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: smartleafbloom@gmail.com</p>
+      <p>Phone: +95 987654321</p>
+      <p>Location: Yangon, Myanmar</p>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 SmartLeafBloom | All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>
